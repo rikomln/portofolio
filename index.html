@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Riko Rahma Maulana</title>
+    <meta
+      name="description"
+      content="Portofolio Riko Rahma Maulana, Project Admin dan Document Control proyek fiber optik. Kumpulan tools buatan sendiri untuk drafting, perhitungan material, dan perencanaan tiang."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #e6edf1;
+        --paper-2: #f2f6f8;
+        --panel: #eef3f6;
+        --ink: #0f1d28;
+        --ink-soft: #435768;
+        --line: #b4c3cd;
+        --line-strong: #879ba9;
+        --fiber: #086892;
+        --fiber-soft: rgba(8, 104, 146, 0.12);
+        --pole: #dc4f26;
+        --pole-soft: rgba(220, 79, 38, 0.12);
+        --ok: #137a52;
+        --radius: 4px;
+        --head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+        --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+        --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #0c161e;
+          --paper-2: #12202b;
+          --panel: #162633;
+          --ink: #e5eff5;
+          --ink-soft: #96abbb;
+          --line: #273b4b;
+          --line-strong: #3d586e;
+          --fiber: #47b6e6;
+          --fiber-soft: rgba(71, 182, 230, 0.14);
+          --pole: #ff784f;
+          --pole-soft: rgba(255, 120, 79, 0.14);
+          --ok: #38c18b;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background-color: var(--paper);
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(135, 155, 169, 0.08) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(135, 155, 169, 0.08) 1px,
+            transparent 1px
+          );
+        background-size: 24px 24px;
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 16.5px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--pole);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+
+      .wrap {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .mono-tag {
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      /* Hero */
+      header.hero {
+        padding: 48px 0 0;
+      }
+      .top-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 18px;
+        margin-bottom: 14px;
+      }
+      .sys-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 10px;
+        border: 1px solid var(--line-strong);
+        background: var(--paper-2);
+        border-radius: var(--radius);
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--fiber);
+      }
+      .sys-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--pole);
+      }
+      h1 {
+        font-family: var(--head);
+        font-weight: 700;
+        font-size: clamp(2.1rem, 5.6vw, 3.9rem);
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+        margin: 0 0 18px;
+        max-width: 17ch;
+      }
+      .lede {
+        max-width: 58ch;
+        color: var(--ink-soft);
+        margin: 0;
+      }
+
+      .route {
+        margin-top: 28px;
+        border-top: 1px solid var(--line-strong);
+        border-bottom: 1px solid var(--line-strong);
+        background: var(--paper-2);
+      }
+      .route-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px dashed var(--line);
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        color: var(--ink-soft);
+      }
+      .route svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .route .cable {
+        fill: none;
+        stroke: var(--fiber);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .route .grid {
+        stroke: var(--line);
+        stroke-width: 1;
+        opacity: 0.5;
+      }
+      .route .pole-ring {
+        fill: none;
+        stroke: var(--pole);
+        stroke-width: 1.5;
+        opacity: 0.55;
+      }
+      .route .pole {
+        fill: var(--paper-2);
+        stroke: var(--pole);
+        stroke-width: 2.75;
+      }
+      .route .pole-label {
+        fill: var(--ink-soft);
+        font: 500 10.5px var(--mono);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .route .cable {
+          stroke-dasharray: var(--len);
+          stroke-dashoffset: var(--len);
+          animation: draw 2.5s cubic-bezier(0.5, 0.1, 0.2, 1) 0.2s forwards;
+        }
+        .route .pole-group {
+          opacity: 0;
+          animation: pop 0.3s ease-out forwards;
+        }
+        @keyframes draw {
+          to {
+            stroke-dashoffset: 0;
+          }
+        }
+        @keyframes pop {
+          from {
+            opacity: 0;
+            transform: scale(0.5);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+        .route .pole-group {
+          transform-box: fill-box;
+          transform-origin: center;
+        }
+      }
+
+      /* Sections */
+      section {
+        padding: 68px 0 8px;
+      }
+      .sec-head {
+        margin-bottom: 28px;
+      }
+      h2 {
+        font-family: var(--head);
+        font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+        letter-spacing: -0.015em;
+        margin: 4px 0 6px;
+      }
+      .sub {
+        color: var(--ink-soft);
+        margin: 0;
+        max-width: 60ch;
+      }
+
+      /* Tools */
+      .tools {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--line-strong);
+      }
+      .tool {
+        display: grid;
+        grid-template-columns: 220px 1fr auto;
+        gap: 10px 32px;
+        align-items: center;
+        padding: 24px 18px;
+        background: var(--paper-2);
+        border-bottom: 1px solid var(--line);
+        transition:
+          background 0.15s ease,
+          border-color 0.15s ease;
+      }
+      .tool:hover {
+        background: var(--panel);
+        border-bottom-color: var(--line-strong);
+      }
+      .tool-id {
+        display: block;
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--fiber);
+        margin-bottom: 4px;
+      }
+      .tool h3 {
+        font-family: var(--head);
+        font-size: 1.45rem;
+        letter-spacing: -0.01em;
+        margin: 0;
+        line-height: 1.15;
+      }
+      .tool p {
+        margin: 0 0 12px;
+        max-width: 56ch;
+      }
+      .flow {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        border-radius: var(--radius);
+        font-size: 0.86rem;
+      }
+      .flow .io-tag {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--ink-soft);
+      }
+      .flow b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .flow .arrow {
+        color: var(--pole);
+        font-family: var(--mono);
+        font-weight: 600;
+      }
+
+      .tool-action {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+      }
+      .status-pill {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.05em;
+        padding: 2px 7px;
+        border-radius: 3px;
+        border: 1px solid var(--line);
+        color: var(--ink-soft);
+      }
+      .status-pill.is-ready {
+        border-color: var(--ok);
+        color: var(--ok);
+      }
+      .status-pill.is-desktop {
+        border-color: var(--fiber);
+        color: var(--fiber);
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 9px 16px;
+        border-radius: var(--radius);
+        border: 1.5px solid var(--ink);
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          border-color 0.15s;
+      }
+      .btn:hover {
+        background: var(--fiber);
+        border-color: var(--fiber);
+        color: #ffffff;
+      }
+      .btn[aria-disabled="true"] {
+        background: transparent;
+        border-color: var(--line);
+        color: var(--ink-soft);
+        pointer-events: none;
+      }
+
+      /* About + contact */
+      .about {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 10px 32px;
+        padding: 24px 18px;
+        background: var(--paper-2);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+      .about p {
+        margin: 0 0 12px;
+        max-width: 62ch;
+      }
+      .about p:last-child {
+        margin-bottom: 0;
+      }
+      .contact a {
+        font-family: var(--mono);
+        font-size: clamp(1rem, 2.4vw, 1.35rem);
+        font-weight: 500;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 5px;
+        text-decoration-color: var(--pole);
+        overflow-wrap: anywhere;
+      }
+      .coord-note {
+        font-family: var(--mono);
+        font-size: 0.82rem;
+        color: var(--ink-soft);
+      }
+
+      footer {
+        margin-top: 68px;
+        padding: 22px 0 38px;
+        border-top: 1px solid var(--line-strong);
+        color: var(--ink-soft);
+        font-family: var(--mono);
+        font-size: 0.8rem;
+      }
+
+      @media (max-width: 780px) {
+        .tool {
+          grid-template-columns: 1fr;
+          align-items: start;
+          padding: 20px 14px;
+        }
+        .tool-action {
+          align-items: flex-start;
+          margin-top: 6px;
+        }
+      }
+      @media (max-width: 720px) {
+        body {
+          font-size: 16px;
+        }
+        header.hero {
+          padding-top: 38px;
+        }
+        .about {
+          grid-template-columns: 1fr;
+          padding: 20px 14px;
+        }
+        section {
+          padding-top: 52px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <div class="top-meta">
+          <span class="sys-badge">
+            <span class="sys-dot" aria-hidden="true"></span>
+            FIBER OPTIC · OSP &amp; DOKUMEN
+          </span>
+          <span class="mono-tag"
+            >Riko Rahma Maulana — Project Admin &amp; Document Control</span
+          >
+        </div>
+        <h1>
+          Administrasi proyek fiber optik, dengan otomasi yang saya rancang
+          sendiri.
+        </h1>
+        <p class="lede">
+          Tujuh tahun menyusun APD, ABD, dan dokumen proyek jaringan. Dari situ
+          saya bikin empat tools supaya drafting, hitungan material, dan
+          perencanaan tiang tidak perlu dikerjakan manual berulang-ulang.
+        </p>
+      </div>
+
+      <div class="route" aria-hidden="true">
+        <div class="wrap">
+          <div class="route-bar">
+            <span>ROUTE_PROFILE // AERIAL_SPAN_SIM</span>
+            <span>NODES: 15 PT · REF: APD/ABD</span>
+          </div>
+          <svg id="route" viewBox="0 0 1000 220">
+            <g id="grid"></g>
+            <path
+              id="cable"
+              class="cable"
+              d="M 20 170 C 150 170, 190 60, 320 70 S 500 170, 620 140 S 800 40, 980 60"
+            />
+            <g id="poles"></g>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="tools" aria-labelledby="tools-h">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="mono-tag">01 // UTILITY MODULES</span>
+            <h2 id="tools-h">Tools</h2>
+            <p class="sub">
+              Empat tools yang saya bangun untuk membantu pekerjaan sehari-hari.
+              Tiap baris menunjukkan data apa yang masuk dan hasil apa yang
+              keluar.
+            </p>
+          </div>
+          <ul class="tools" id="tool-list"></ul>
+        </div>
+      </section>
+
+      <section id="tentang" aria-labelledby="about-h">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="mono-tag">02 // BACKGROUND</span>
+            <h2 id="about-h">Tentang</h2>
+          </div>
+          <div class="about">
+            <div class="mono-tag">PT GOL · 2019-2026</div>
+            <div>
+              <p>
+                Sebelumnya saya bekerja sebagai Project Admin di PT Gemilang
+                Optima Lestari (Karawang, 2019-2026). Selama di sana, tanggung
+                jawab saya mencakup administrasi dan dokumentasi proyek fiber
+                optik, penyusunan As Plan Drawing dan As-Built Drawing, serta
+                pengendalian dokumen dan koordinasi dengan klien.
+              </p>
+              <p>
+                Tools di halaman ini lahir dari pekerjaan yang berulang. Kalau
+                sebuah langkah bisa diotomatisasi, saya coba bikin alatnya.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kontak" aria-labelledby="contact-h">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="mono-tag">03 // DISPATCH</span>
+            <h2 id="contact-h">Kontak</h2>
+          </div>
+          <div class="about contact">
+            <div class="mono-tag">DIRECT CHANNEL</div>
+            <div>
+              <p>
+                <a href="mailto:riko.rahmamaulana@outlook.com"
+                  >riko.rahmamaulana@outlook.com</a
+                >
+              </p>
+              <p class="coord-note">Cikarang, Jawa Barat</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        © <span id="year">2026</span> Riko Rahma Maulana · Fiber Optic Project
+        Admin &amp; Document Control
+      </div>
+    </footer>
+
+    <script>
+      var TOOLS = [
+        {
+          code: "MOD-01",
+          name: "GeoCAD",
+          desc: "Mengonversi data atau desain dari Google Earth menjadi dasar drafting di AutoCAD.",
+          from: "Desain di Google Earth",
+          to: "Dasar gambar di AutoCAD",
+          url: "",
+          type: "desktop",
+        },
+        {
+          code: "MOD-02",
+          name: "GeoSheet",
+          desc: "Mengekstrak data desain ke spreadsheet untuk membantu menghitung kebutuhan material.",
+          from: "Data desain",
+          to: "Spreadsheet kebutuhan material",
+          url: "https://rikomln.github.io/geosheet/",
+          type: "web",
+        },
+        {
+          code: "MOD-03",
+          name: "Auto Pole",
+          desc: "Mengotomatiskan perencanaan titik tiang berdasarkan path atau KML dan parameter jarak.",
+          from: "Path KML",
+          to: "Titik-titik tiang",
+          url: "https://rikomln.github.io/autopole/",
+          type: "web",
+        },
+        {
+          code: "MOD-04",
+          name: "PoleKit",
+          desc: "Memvisualisasikan dan menghitung kebutuhan aksesoris tiang dan kabel fiber optik berdasarkan desain.",
+          from: "Path KML + titik tiang",
+          to: "Visual dan daftar aksesoris",
+          url: "https://rikomln.github.io/polekit/",
+          type: "web",
+        },
+      ];
+
+      var list = document.getElementById("tool-list");
+      TOOLS.forEach(function (t) {
+        var li = document.createElement("li");
+        li.className = "tool";
+        var hasUrl = t.url && t.url.trim() !== "";
+        li.innerHTML =
+          '<div><span class="tool-id"></span><h3></h3></div>' +
+          '<div><p></p><div class="flow"><span class="io-tag">IN</span><b></b><span class="arrow" aria-hidden="true">-&gt;</span><span class="io-tag">OUT</span><b></b></div></div>' +
+          '<div class="tool-action"><span class="status-pill"></span><a class="btn"></a></div>';
+
+        li.querySelector(".tool-id").textContent = t.code;
+        li.querySelector("h3").textContent = t.name;
+        li.querySelector("p").textContent = t.desc;
+
+        var bs = li.querySelectorAll(".flow b");
+        bs[0].textContent = t.from;
+        bs[1].textContent = t.to;
+
+        var pill = li.querySelector(".status-pill");
+        var a = li.querySelector(".btn");
+
+        if (t.type === "desktop") {
+          pill.textContent = "DESKTOP APP";
+          pill.classList.add("is-desktop");
+          a.setAttribute("aria-disabled", "true");
+          a.textContent = "Aplikasi desktop";
+        } else if (hasUrl) {
+          pill.textContent = "WEB LIVE";
+          pill.classList.add("is-ready");
+          a.href = t.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = "Buka " + t.name;
+        } else {
+          pill.textContent = "NO URL";
+          a.setAttribute("aria-disabled", "true");
+          a.textContent = "Link belum tersedia";
+        }
+        list.appendChild(li);
+      });
+
+      /* Hero: grid garis tipis + tiang di sepanjang kabel */
+      (function () {
+        var NS = "http://www.w3.org/2000/svg";
+        var svg = document.getElementById("route");
+        var cable = document.getElementById("cable");
+        var poles = document.getElementById("poles");
+        var grid = document.getElementById("grid");
+
+        for (var x = 0; x <= 1000; x += 50) {
+          var v = document.createElementNS(NS, "line");
+          v.setAttribute("class", "grid");
+          v.setAttribute("x1", x);
+          v.setAttribute("x2", x);
+          v.setAttribute("y1", 0);
+          v.setAttribute("y2", 220);
+          grid.appendChild(v);
+        }
+        for (var y = 0; y <= 220; y += 55) {
+          var h = document.createElementNS(NS, "line");
+          h.setAttribute("class", "grid");
+          h.setAttribute("y1", y);
+          h.setAttribute("y2", y);
+          h.setAttribute("x1", 0);
+          h.setAttribute("x2", 1000);
+          grid.appendChild(h);
+        }
+
+        var len = cable.getTotalLength();
+        svg.style.setProperty("--len", len);
+        var COUNT = 14;
+        for (var i = 0; i <= COUNT; i++) {
+          var d = (len / COUNT) * i;
+          var p = cable.getPointAtLength(d);
+
+          var g = document.createElementNS(NS, "g");
+          g.setAttribute("class", "pole-group");
+          g.style.animationDelay =
+            (0.2 + 2.5 * (d / len) * 0.92).toFixed(2) + "s";
+
+          var ring = document.createElementNS(NS, "circle");
+          ring.setAttribute("class", "pole-ring");
+          ring.setAttribute("cx", p.x);
+          ring.setAttribute("cy", p.y);
+          ring.setAttribute("r", 11);
+
+          var c = document.createElementNS(NS, "circle");
+          c.setAttribute("class", "pole");
+          c.setAttribute("cx", p.x);
+          c.setAttribute("cy", p.y);
+          c.setAttribute("r", 6);
+
+          var label = document.createElementNS(NS, "text");
+          label.setAttribute("class", "pole-label");
+          label.setAttribute("x", p.x);
+          label.setAttribute("y", p.y < 85 ? p.y + 22 : p.y - 15);
+          label.setAttribute("text-anchor", "middle");
+          label.textContent = "T" + String(i + 1).padStart(2, "0");
+
+          g.appendChild(ring);
+          g.appendChild(c);
+          g.appendChild(label);
+          poles.appendChild(g);
+        }
+      })();
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
